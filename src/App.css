@@ -1,51 +1,321 @@
-/* src/App.css - PROTOTIPO */
+/* src/App.css - PROYECTO TERMINADO */
 
+:root {
+  --color-fondo: #141414;
+  --color-primario: #E50914; /* Rojo Netflix */
+  --color-texto: #f5f5f5;
+  --color-tarjeta: #222;
+}
+
+/* --- MODIFICACIÓN CON FLEXBOX --- */
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4; /* Modo claro */
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
   margin: 0;
+
+  /* 1. Usamos Flexbox */
+  display: flex;
+  /* 2. Lo ponemos en modo columna */
+  flex-direction: column;
+  /* 3. Centramos todo horizontalmente */
+  align-items: center;
+  /* 4. Aseguramos que ocupe al menos toda la altura de la pantalla */
+  min-height: 100vh; 
+}
+
+/* --- MODIFICACIÓN CON FLEXBOX --- */
+.app-container {
+  /* 1. Le quitamos el 'margin: 0 auto;' de antes */
+  /* 2. Le decimos que ocupe el 100% de su espacio... */
+  width: 100%;
+  /* 3. ...pero con un máximo de 1200px */
+  max-width: 1200px; 
   padding: 20px;
 }
+/* --- FIN DE LAS MODIFICACIONES --- */
 
-/* Centrado básico con margin */
-.app-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
+/* --- Header y Filtro --- */
 header {
   text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: var(--color-primario);
+  font-size: 3em;
   margin-bottom: 20px;
 }
 
-.catalogo-grid {
-  display: grid;
-  /* 3 columnas */
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.filtro-input {
+  width: 50%;
+  padding: 12px 20px;
+  font-size: 1.1em;
+  background-color: var(--color-tarjeta);
+  border: 2px solid #333;
+  border-radius: 5px;
+  color: var(--color-texto);
 }
 
+.filtro-input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+/* --- Grilla del Catálogo (esto sigue siendo Grid) --- */
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* --- Tarjeta de Película --- */
 .pelicula-card {
-  background-color: white;
-  border: 1px solid #ddd;
-  padding: 15px;
+  background-color: var(--color-tarjeta);
   border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pelicula-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
 }
 
 .pelicula-card img {
   width: 100%;
-  height: 300px; /* Altura fija para que se vea ordenado */
-  object-fit: cover; /* Evita que la imagen se deforme */
-  border-radius: 4px;
+  height: 400px;
+  object-fit: cover;
 }
 
 .pelicula-card h3 {
-  margin: 10px 0 5px 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-size: 1.4em;
+  margin: 15px 15px 5px 15px;
 }
 
 .pelicula-card p {
-  margin: 0;
-  color: #555;
+  margin: 0 15px 15px 15px;
+  color: #aaa;
+  font-size: 1.1em;
 }
+
+.mensaje-no-resultados {
+  font-size: 1.5em;
+  text-align: center;
+  color: #888;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  color: #888;
+}
+
+/* --- RESPONSIVE (No cambia) --- */
+
+@media (max-width: 768px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .filtro-input {
+    width: 70%;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+  .filtro-input {
+    width: 90%;
+  }
+  header h1 {
+    font-size: 2.2em;
+  }
+}
+
+/* ... (todos tus estilos anteriores van aquí arriba) ... */
+
+
+/* --- NUEVOS ESTILOS PARA EL MODAL --- */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-overlay {
+  position: fixed; /* Se queda fijo en la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Fondo negro semi-transparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Asegura que esté por encima de todo */
+}
+
+/* La ventana blanca del Modal */
+.modal-content {
+  background: #1f1f1f; /* Fondo oscuro para el modal */
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh; /* Alto máximo */
+  overflow-y: auto; /* Permite scroll si el contenido es largo */
+  position: relative;
+  display: flex; /* Usamos flex para alinear imagen e info */
+  gap: 20px;
+}
+
+/* Botón de cerrar (X) */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--color-primario); /* Rojo */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Imagen dentro del Modal */
+.modal-imagen {
+  width: 40%;
+  max-width: 300px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* Información (título, director, etc.) */
+.modal-info {
+  width: 60%;
+  color: var(--color-texto);
+}
+
+.modal-info h2 {
+  color: var(--color-primario);
+  margin-top: 0;
+}
+
+.modal-info p {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+/* --- RESPONSIVE DEL MODAL --- */
+@media (max-width: 768px) {
+  .modal-content {
+    flex-direction: column; /* Apila la imagen encima de la info */
+    align-items: center;
+  }
+  .modal-imagen {
+    width: 80%;
+    max-width: 300px;
+  }
+  .modal-info {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* ... (tus estilos de MovieDeck) ... */
+
+
+/* --- NUEVO: Estilos del Navbar del Header --- */
+.header-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.nav-button {
+  background-color: #333;
+  color: var(--color-texto);
+  border: 1px solid #555;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.2s;
+}
+
+.nav-button:hover {
+  background-color: #444;
+}
+
+/* Estilo del botón activo */
+.nav-button.active {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  font-weight: bold;
+}
+
+
+/* --- NUEVO: Estilos del Formulario en el Modal --- */
+.modal-compra-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+}
+
+.modal-compra-form h3 {
+  color: var(--color-texto);
+  margin-top: 0;
+}
+
+.modal-compra-form label {
+  display: block;
+  margin-top: 10px;
+  color: #aaa;
+}
+
+.form-select, .form-input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  background-color: #333;
+  color: var(--color-texto);
+  border: 1px solid #555;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.form-total {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--color-texto);
+  margin-top: 15px;
+}
+
+.comprar-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.comprar-btn:hover {
+  background-color: #b30710; /* Rojo más oscuro */
+}
+
+

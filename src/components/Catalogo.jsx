@@ -1,19 +1,21 @@
-// src/components/Catalogo.jsx
-
+import React from 'react';
 import Pelicula from './Pelicula';
 
-// Este componente recibe la lista de películas
-// y usa .map() para crear un componente <Pelicula> por cada una.
+// Recibe la nueva prop 'onPeliculaClick'
+function Catalogo({ peliculas, onPeliculaClick }) {
 
-function Catalogo({ peliculas }) {
+  if (peliculas.length === 0) {
+    return <p className="mensaje-no-resultados">No se encontraron películas.</p>;
+  }
+
   return (
     <div className="catalogo-grid">
+      {/* Pasa el objeto 'pelicula' entero y la función 'onPeliculaClick' */}
       {peliculas.map((pelicula) => (
         <Pelicula
           key={pelicula.id}
-          titulo={pelicula.titulo}
-          año={pelicula.año}
-          imagen={pelicula.imagen}
+          pelicula={pelicula} // Pasamos el objeto completo
+          onPeliculaClick={onPeliculaClick} // Pasamos la función
         />
       ))}
     </div>
